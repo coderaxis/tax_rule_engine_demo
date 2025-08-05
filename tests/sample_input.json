@@ -1,0 +1,10 @@
+{
+  "age": 35,
+  "income": 750000,
+  "type": "salaried",
+  "has_disability": false,
+  "is_senior_citizen": false,
+  "medical_expenses": 25000,
+  "home_loan_interest": 150000,
+  "nps_contribution": 30000
+}

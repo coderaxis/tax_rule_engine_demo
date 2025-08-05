@@ -1,0 +1,264 @@
+{
+  "version": "1.0.0",
+  "description": "Tax deduction rules for FY 2024-25",
+  "effective_date": "2024-04-01",
+  "expiry_date": "2025-03-31",
+  "rules": [
+    {
+      "name": "Standard Deduction",
+      "condition": {
+        "operator": "and",
+        "conditions": [
+          {
+            "operator": "gte",
+            "field": "income",
+            "value": 0
+          }
+        ]
+      },
+      "effect": {
+        "deduction": 50000,
+        "description": "Basic standard deduction for all taxpayers",
+        "max_limit": 50000
+      },
+      "priority": 100,
+      "is_active": true,
+      "version": "1.0"
+    },
+    {
+      "name": "Senior Citizen Deduction",
+      "condition": {
+        "operator": "and",
+        "conditions": [
+          {
+            "operator": "eq",
+            "field": "is_senior_citizen",
+            "value": true
+          },
+          {
+            "operator": "gte",
+            "field": "age",
+            "value": 60
+          }
+        ]
+      },
+      "effect": {
+        "deduction": 100000,
+        "description": "Additional deduction for senior citizens (60+ years)",
+        "max_limit": 100000
+      },
+      "priority": 90,
+      "is_active": true,
+      "version": "1.0"
+    },
+    {
+      "name": "Disability Deduction",
+      "condition": {
+        "operator": "eq",
+        "field": "has_disability",
+        "value": true
+      },
+      "effect": {
+        "deduction": 75000,
+        "description": "Deduction for taxpayers with disability",
+        "max_limit": 75000
+      },
+      "priority": 85,
+      "is_active": true,
+      "version": "1.0"
+    },
+    {
+      "name": "Medical Expenses Deduction",
+      "condition": {
+        "operator": "and",
+        "conditions": [
+          {
+            "operator": "gt",
+            "field": "medical_expenses",
+            "value": 0
+          },
+          {
+            "operator": "gte",
+            "field": "income",
+            "value": 100000
+          }
+        ]
+      },
+      "effect": {
+        "deduction": 40000,
+        "description": "Deduction for medical expenses (up to 40,000)",
+        "max_limit": 40000
+      },
+      "priority": 80,
+      "is_active": true,
+      "version": "1.0"
+    },
+    {
+      "name": "Home Loan Interest Deduction",
+      "condition": {
+        "operator": "and",
+        "conditions": [
+          {
+            "operator": "gt",
+            "field": "home_loan_interest",
+            "value": 0
+          },
+          {
+            "operator": "in",
+            "field": "type",
+            "value": [
+              "salaried",
+              "self_employed"
+            ]
+          }
+        ]
+      },
+      "effect": {
+        "deduction": 200000,
+        "description": "Deduction for home loan interest paid",
+        "max_limit": 200000
+      },
+      "priority": 75,
+      "is_active": true,
+      "version": "1.0"
+    },
+    {
+      "name": "NPS Contribution Deduction",
+      "condition": {
+        "operator": "and",
+        "conditions": [
+          {
+            "operator": "gt",
+            "field": "nps_contribution",
+            "value": 0
+          },
+          {
+            "operator": "lte",
+            "field": "nps_contribution",
+            "value": 50000
+          }
+        ]
+      },
+      "effect": {
+        "deduction": 50000,
+        "description": "Deduction for NPS contribution (up to 50,000)",
+        "max_limit": 50000
+      },
+      "priority": 70,
+      "is_active": true,
+      "version": "1.0"
+    },
+    {
+      "name": "High Income Standard Deduction",
+      "condition": {
+        "operator": "and",
+        "conditions": [
+          {
+            "operator": "gte",
+            "field": "income",
+            "value": 1000000
+          },
+          {
+            "operator": "eq",
+            "field": "type",
+            "value": "salaried"
+          }
+        ]
+      },
+      "effect": {
+        "deduction": 25000,
+        "description": "Additional deduction for high-income salaried individuals",
+        "max_limit": 25000
+      },
+      "priority": 60,
+      "is_active": true,
+      "version": "1.0"
+    },
+    {
+      "name": "Self-Employed Business Deduction",
+      "condition": {
+        "operator": "and",
+        "conditions": [
+          {
+            "operator": "in",
+            "field": "type",
+            "value": [
+              "self_employed",
+              "business"
+            ]
+          },
+          {
+            "operator": "gte",
+            "field": "income",
+            "value": 500000
+          }
+        ]
+      },
+      "effect": {
+        "deduction": 100000,
+        "description": "Business expense deduction for self-employed individuals",
+        "max_limit": 100000
+      },
+      "priority": 65,
+      "is_active": true,
+      "version": "1.0"
+    },
+    {
+      "name": "Freelancer Deduction",
+      "condition": {
+        "operator": "and",
+        "conditions": [
+          {
+            "operator": "eq",
+            "field": "type",
+            "value": "freelancer"
+          },
+          {
+            "operator": "gte",
+            "field": "income",
+            "value": 300000
+          }
+        ]
+      },
+      "effect": {
+        "deduction": 75000,
+        "description": "Professional expense deduction for freelancers",
+        "max_limit": 75000
+      },
+      "priority": 55,
+      "is_active": true,
+      "version": "1.0"
+    },
+    {
+      "name": "Young Professional Deduction",
+      "condition": {
+        "operator": "and",
+        "conditions": [
+          {
+            "operator": "gte",
+            "field": "age",
+            "value": 18
+          },
+          {
+            "operator": "lte",
+            "field": "age",
+            "value": 30
+          },
+          {
+            "operator": "gte",
+            "field": "income",
+            "value": 200000
+          }
+        ]
+      },
+      "effect": {
+        "deduction": 30000,
+        "description": "Deduction for young professionals (18-30 years)",
+        "max_limit": 30000
+      },
+      "priority": 50,
+      "is_active": true,
+      "version": "1.0"
+    }
+  ]
+}
